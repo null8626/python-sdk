@@ -569,7 +569,7 @@ class BaseApplicationClient(HttpClient):
     r"""
     Fetches a cursor-paginated list of votes for a project, ordered by creation date (oldest first within each page.)
 
-    :param id: The project's Top.gg ID.
+    :param id: The ID of the user to look up. The expected format depends on the source parameter.
     :type id: :py:class:`int`
     :param since: The creation date frame of reference. Defaults to :py:obj:`None`.
     :type since: :py:class:`~datetime.datetime` | :py:obj:`None`
