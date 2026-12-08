@@ -141,7 +141,7 @@ class ProjectClient(HttpClient):
 
   :param token: The project token to use.
   :type token: :py:class:`str`
-  :param session: Whether to use an existing :class:`~aiohttp.ClientSession` for requesting or not. Defaults to :py:obj:`None`  (creates a new one instead).
+  :param session: Whether to use an existing :class:`~aiohttp.ClientSession` for requesting or not. Defaults to :py:obj:`None` (creates a new one instead).
   :type session: :class:`~aiohttp.ClientSession` | :py:obj:`None`
   """
 
@@ -941,7 +941,20 @@ class Oauth2URL:
 
 
 class Oauth2:
-  """An oauth2 manager."""
+  """
+  An oauth2 manager.
+
+  :param client_id: The client ID.
+  :type client_id: :py:class:`int`
+  :param client_secret: The client secret.
+  :type client_secret: :py:class:`str`
+  :param redirect_uri: The redirect URI.
+  :type redirect_uri: :py:class:`str`
+  :param scopes: An array of scope strings.
+  :type scopes: :py:class:`list`[:py:class:`str`]
+  :param session: Whether to use an existing :class:`~aiohttp.ClientSession` for requesting or not. Defaults to :py:obj:`None` (creates a new one instead).
+  :type session: :class:`~aiohttp.ClientSession` | :py:obj:`None`
+  """
 
   __slots__: tuple[str, ...] = (
     '_client_id',
