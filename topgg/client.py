@@ -612,13 +612,13 @@ class BaseApplicationClient(HttpClient):
     )
 
   async def get_vote(
-    self, id: int, user_id: int, source: UserSource
+    self, project_id: int, user_id: int, source: UserSource
   ) -> PartialVote | None:
     """
     Fetches the most recent vote for a specific user.
 
-    :param id: The project's Top.gg ID.
-    :type id: :py:class:`int`
+    :param project_id: The project's Top.gg ID.
+    :type project_id: :py:class:`int`
     :param user_id: The ID of the user to look up. The expected format depends on the source parameter.
     :type user_id: :py:class:`int`
     :param source: The ID type being provided.
@@ -635,7 +635,7 @@ class BaseApplicationClient(HttpClient):
     try:
       return PartialVote(
         await self._json_request(
-          'GET', f'/projects/{id}/votes/{user_id}', params={'source': source.value}
+          'GET', f'/projects/{project_id}/votes/{user_id}', params={'source': source.value}
         )
       )
     except RequestError as error:  # pragma: nocover
