@@ -337,14 +337,14 @@ class ProjectClient(HttpClient):
       await self._json_request('GET', '/projects/@me/votes', params=params),
     )
 
-  async def get_vote(self, user_id: int, source: UserSource) -> PartialVote | None:
+  async def get_vote(self, user_id: int, user_source: UserSource) -> PartialVote | None:
     """
     Fetches the most recent vote for a specific user.
 
-    :param user_id: The ID of the user to look up. The expected format depends on the source parameter.
+    :param user_id: The ID of the user to look up. The expected format depends on the ``user_source`` parameter.
     :type user_id: :py:class:`int`
-    :param source: The source platform of the provided user ID.
-    :type source: :class:`.UserSource`
+    :param user_source: The source platform of the provided user ID.
+    :type user_source: :class:`.UserSource`
 
     :exception Error: The client is already closed.
     :exception RequestError: The client received a non-favorable response from the API.
@@ -357,7 +357,7 @@ class ProjectClient(HttpClient):
     try:
       return PartialVote(
         await self._json_request(
-          'GET', f'/projects/@me/votes/{user_id}', params={'source': source.value}
+          'GET', f'/projects/@me/votes/{user_id}', params={'source': user_source.value}
         )
       )
     except RequestError as error:  # pragma: nocover
@@ -612,17 +612,17 @@ class BaseApplicationClient(HttpClient):
     )
 
   async def get_vote(
-    self, project_id: int, user_id: int, source: UserSource
+    self, project_id: int, user_id: int, user_source: UserSource
   ) -> PartialVote | None:
     """
     Fetches the most recent vote for a specific user.
 
     :param project_id: The project's Top.gg ID.
     :type project_id: :py:class:`int`
-    :param user_id: The ID of the user to look up. The expected format depends on the source parameter.
+    :param user_id: The ID of the user to look up. The expected format depends on the ``user_source`` parameter.
     :type user_id: :py:class:`int`
-    :param source: The source platform of the provided user ID.
-    :type source: :class:`.UserSource`
+    :param user_source: The source platform of the provided user ID.
+    :type user_source: :class:`.UserSource`
 
     :exception Error: The client is already closed.
     :exception RequestError: The client received a non-favorable response from the API.
@@ -637,7 +637,7 @@ class BaseApplicationClient(HttpClient):
         await self._json_request(
           'GET',
           f'/projects/{project_id}/votes/{user_id}',
-          params={'source': source.value},
+          params={'source': user_source.value},
         )
       )
     except RequestError as error:  # pragma: nocover
