@@ -343,7 +343,7 @@ class ProjectClient(HttpClient):
 
     :param user_id: The ID of the user to look up. The expected format depends on the source parameter.
     :type user_id: :py:class:`int`
-    :param source: The ID type being provided.
+    :param source: The source platform of the provided user ID.
     :type source: :class:`.UserSource`
 
     :exception Error: The client is already closed.
@@ -621,7 +621,7 @@ class BaseApplicationClient(HttpClient):
     :type project_id: :py:class:`int`
     :param user_id: The ID of the user to look up. The expected format depends on the source parameter.
     :type user_id: :py:class:`int`
-    :param source: The ID type being provided.
+    :param source: The source platform of the provided user ID.
     :type source: :class:`.UserSource`
 
     :exception Error: The client is already closed.
