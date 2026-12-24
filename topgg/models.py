@@ -484,8 +484,8 @@ class PartialVote(Model):
 
   def __init__(self, json: dict):
     self.weight = json['weight']
-    self.created_at = datetime.fromisoformat(json['created_at'].replace('Z', '+00:00'))
-    self.expires_at = datetime.fromisoformat(json['expires_at'].replace('Z', '+00:00'))
+    self.created_at = datetime.fromisoformat(json['created_at'])
+    self.expires_at = datetime.fromisoformat(json['expires_at'])
 
   def __repr__(self) -> str:
     return f'<{__class__.__name__} weight={self.weight} created_at={self.created_at!r} expires_at={self.expires_at!r}>'
