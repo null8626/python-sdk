@@ -165,10 +165,11 @@ class ProjectClient(HttpClient):
     method: str,
     path: str,
     *,
-    headers: dict[str, Any] = {},
+    headers: dict[str, Any] | None = None,
     params: Query = None,
     body: Any = None,
   ) -> Any:
+    headers = headers or {}
     headers['Content-Type'] = 'application/json'
 
     return await self._request(method, path, headers, params=params, body=body)
@@ -385,10 +386,11 @@ class BaseApplicationClient(HttpClient):
     method: str,
     path: str,
     *,
-    headers: dict[str, Any] = {},
+    headers: dict[str, Any] | None = None,
     params: Query = None,
     body: Any = None,
   ) -> Any:
+    headers = headers or {}
     headers['Content-Type'] = 'application/json'
 
     return await self._request(method, path, headers, params=params, body=body)
@@ -869,8 +871,9 @@ class Oauth2Session:
     token: str | None = None,
     refresh_token: str | None = None,
     expires_at: datetime | None = None,
-    json: dict = {},
+    json: dict | None = None,
   ):
+    json = json or {}
     token = json.get('access_token', token)
     refresh_token = json.get('refresh_token', refresh_token)
 
@@ -991,8 +994,9 @@ class Oauth2:
     return f'<{__class__.__name__} client_id={self._client_id!r} redirect_uri={self._redirect_uri!r} scope={self._scope!r}>'
 
   async def _form_request(
-    self, method: str, path: str, body: str, *, headers: dict[str, Any] = {}
+    self, method: str, path: str, body: str, *, headers: dict[str, Any] | None = None
   ) -> Any:
+    headers = headers or {}
     headers['Content-Type'] = 'application/x-www-form-urlencoded'
 
     return await self._http._request(
