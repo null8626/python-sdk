@@ -2,4 +2,4 @@
 # SPDX-FileCopyrightText: 2021-2024 Assanali Mukhanov & Top.gg
 # SPDX-FileCopyrightText: 2024-2027 null8626 & Top.gg
 
-VERSION = '2.1.1'
+VERSION = '2.2.0'
